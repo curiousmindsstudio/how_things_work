@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How Things Work: understand the world, one question at a time</title>
+<meta name="description" content="Layered, scientifically accurate explanations of space, the human body, technology, physics, nature and everyday things.">
+<style>
+:root{--bg:#f7f7fd;--fg:#14183a;--mut:#5b6088;--card:#fff;--bd:#e0e1f2;--a:#3b4fd8;--b:#8b4fe0;--g:linear-gradient(135deg,#3b4fd8,#8b4fe0);--ok:#16855a;--no:#c23a4b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0e2a;--fg:#eceefc;--mut:#a3a8d6;--card:#141a4a;--bd:#262d68;--a:#7f90ff;--b:#b88cff;--g:linear-gradient(135deg,#5a6cf0,#a56bf0);--ok:#4cd39b;--no:#ff7d8d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0e2a;--fg:#eceefc;--mut:#a3a8d6;--card:#141a4a;--bd:#262d68;--a:#7f90ff;--b:#b88cff;--g:linear-gradient(135deg,#5a6cf0,#a56bf0);--ok:#4cd39b;--no:#ff7d8d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",serif;line-height:1.15;margin:0 0 .5em;font-weight:700}
+a{color:var(--a)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font:700 1.25rem Georgia,serif;text-decoration:none;color:var(--fg)}.logo i{font-style:normal;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ib{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:6px 14px}
+.hero{padding:44px 0 28px;background:radial-gradient(ellipse at 20% 0,rgba(139,79,224,.22),transparent 60%),radial-gradient(ellipse at 90% 20%,rgba(59,79,216,.22),transparent 55%)}
+.hero h1{font-size:clamp(2.2rem,7vw,4rem);max-width:15ch}
+.hero p{color:var(--mut);font-size:1.15rem;max-width:46ch}
+.sr{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.sr input{flex:1 1 260px;font:inherit;padding:14px 18px;border-radius:14px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+.btn{background:var(--g);color:#fff;border:0;border-radius:14px;padding:14px 20px;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.chip{background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:7px 14px}.chip[aria-pressed=true]{background:var(--g);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:16px 0 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:18px;text-decoration:none;color:var(--fg);display:block;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--b)}
+.card h3{font-size:1.15rem;margin:.5em 0 .3em}.card p{margin:0;color:var(--mut);font-size:.93rem}
+.tag{font-size:.8rem;color:var(--mut)}.st{float:right;font-size:.8rem}
+.daily{background:var(--g);color:#fff;border-radius:20px;padding:22px;margin-top:20px;text-decoration:none;display:block}
+.daily h3{margin:.2em 0}.daily p{margin:0;opacity:.92}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:22px;margin:18px 0}
+.sec h2{font-size:1.4rem}
+.qa{font-size:1.2rem;font-family:Georgia,serif}
+.flow{display:flex;flex-direction:column;gap:0;margin:8px 0}
+.node{display:flex;gap:14px;align-items:flex-start;padding:10px 0;position:relative}
+.node b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;animation:pulse 5s infinite;animation-delay:calc(var(--i)*.8s)}
+.node:not(:last-child)::after{content:"";position:absolute;left:16px;top:44px;bottom:-6px;width:2px;background:linear-gradient(var(--a),var(--b));opacity:.4}
+@keyframes pulse{0%,18%,100%{box-shadow:0 0 0 0 transparent}8%{box-shadow:0 0 0 10px rgba(139,79,224,.35)}}
+details{border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}
+details p{margin:.6em 0 0;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:6px 0}
+.opt.ok{border-color:var(--ok);background:rgba(76,211,155,.14)}.opt.no{border-color:var(--no);background:rgba(255,125,141,.14)}
+.ex{color:var(--mut);font-size:.93rem;margin:6px 0 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.bar .ib[aria-pressed=true]{background:var(--g);color:#fff;border-color:transparent}
+.back{display:inline-block;margin:6px 0 18px}
+li{margin:.4em 0}ul.l{padding-left:1.2em}
+footer{color:var(--mut);font-size:.9rem;padding:30px 0 40px;text-align:center}
+.ad{display:grid;grid-template-columns:160px 1fr;gap:20px;margin-top:10px}.ad aside{display:flex;flex-direction:column;gap:6px;align-items:stretch}.ad aside .ib{text-align:left}@media(max-width:640px){.ad{grid-template-columns:1fr}.ad aside{flex-direction:row;flex-wrap:wrap}}
+.lf input,.ad input,.ad textarea,.ad select{font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--fg);width:100%}
+.fm,.rw{display:grid;gap:8px;margin:12px 0}.rw{border:1px solid var(--bd);border-radius:14px;padding:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.row button,.tb button,.rw button,.sm{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:4px 10px}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.ed{min-height:200px;border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--card)}
+.hl{background:rgba(139,79,224,.14);border-left:4px solid var(--b);padding:10px 14px;border-radius:8px;margin:10px 0}.bd{overflow-x:auto}.bd img,.bd video,.ed img,.ed video{max-width:100%}td,th{border:1px solid var(--bd);padding:6px 10px}table{border-collapse:collapse}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.mg img,.mg video{width:100%;height:90px;object-fit:cover;border-radius:10px}
+footer p{margin:.3em 0}
+.b2{background:transparent;border:2px solid var(--b);color:var(--fg);border-radius:14px;padding:12px 20px;font-weight:600}.b2:disabled,.btn:disabled{opacity:.6;cursor:wait}#lm{min-height:1.4em;margin:0;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><a class="logo" href="#"><i>How</i> Things Work</a><div><a class="ib" id="da" href="#admin" hidden style="text-decoration:none;color:inherit">Dashboard</a> <button class="ib" id="fv" aria-pressed="false">Saved</button> <button class="ib" id="th" aria-label="Toggle dark and light mode">Theme</button> <button class="ib" id="lg">Log in</button></div></nav>
+<main id="app"></main>
+<footer><p>Made by <b>Curious Minds Studios</b></p><p>© 2026 Curious Minds Studios. All rights reserved.</p><p><a href="#terms">Terms and Conditions</a> · <a href="#license">License and Copyright</a> · <a href="#admin">Admin</a></p></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* CONFIG: paste your project values from Supabase > Project Settings > API. The anon key is public by design; Row Level Security protects the data. */
+const SUPABASE_URL="https://avsgvycedxezmqembozn.supabase.co",SUPABASE_ANON_KEY="sb_publishable_mdixnjA0pRLDVOnRK_dWuA_IcRHqaIB";
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+const U=i=>`${SUPABASE_URL}/storage/v1/object/public/media/${i}`;
+const SRCOK=s=>s.startsWith(U(""))&&/^[0-9a-f]{32}$/.test(s.slice(U("").length));
+let USER=null,ROLE=null,QUIET=false;
+let CATS={space:["Space & Universe","🪐"],body:["Human Body","🧠"],tech:["Technology","💻"],phys:["Physics & Chemistry","⚛️"],earth:["Earth & Nature","🌍"],daily:["Everyday Things","🔧"]};
+let TOPICS=[
+{id:"black-holes",cat:"space",lv:"Intermediate",title:"How black holes work",kw:"gravity star light galaxy",
+q:"A black hole is a region where gravity is so strong that nothing, not even light, can escape once it crosses a boundary called the event horizon. Most form when a very massive star runs out of fuel and collapses under its own weight.",
+steps:["A massive star burns through its nuclear fuel.","Fusion stops pushing outward, so gravity wins.","The core collapses into an extremely small volume.","Spacetime curves so steeply that an event horizon forms.","Nearby matter spirals in and glows as a hot accretion disk."],
+deep:[["Escape velocity","The speed needed to break free of a gravitational pull. At the event horizon it equals the speed of light, and nothing travels faster."],["The Schwarzschild radius","A non-spinning black hole’s horizon sits at r = 2GM/c². For the Sun’s mass that is only about 3 km."],["Hawking radiation","Quantum effects make black holes emit an extremely faint glow, so they can slowly evaporate over unimaginably long times."]],
+apps:"Black holes are natural laboratories for testing general relativity. In 2019 a worldwide network of radio telescopes produced the first image of one, in galaxy M87, and the data techniques behind it spread into other imaging fields.",
+myth:["“Black holes suck everything in.” From far away their gravity is the same as any object of equal mass. Swap the Sun for a black hole of the same mass and Earth would keep orbiting, just in the dark."],
+cur:["What happens to time near a black hole?","Why can’t we photograph the hole itself, only its glowing surroundings?"],
+quiz:[["What is the event horizon?",["The surface of the star","The point of no return for light","The edge of the galaxy"],1,"It is the boundary beyond which escape would need a speed greater than light."],["What usually forms a stellar black hole?",["A collapsing massive star","Two planets colliding","A comet strike"],0,"When fusion can no longer resist gravity, a very massive core collapses."],["Why do accretion disks glow?",["They contain stars","Friction heats the infalling matter","They reflect sunlight"],1,"Matter spiraling inward is compressed and heated to millions of degrees."]],
+rel:["ai","earthquakes"]},
+{id:"memory",cat:"body",lv:"Beginner",title:"How memory works",kw:"brain neurons hippocampus learning heart",
+q:"Memory is your brain strengthening connections between neurons. Experiences are encoded, stabilised while you rest, and rebuilt each time you recall them.",
+steps:["Your senses send a pattern of signals through the brain.","Neurons that fire together form stronger synapses.","The hippocampus links the pieces into one episode.","During sleep, the memory is replayed and stored more durably.","Recalling it rebuilds it, which can strengthen or subtly change it."],
+deep:[["Long-term potentiation","Repeated stimulation makes a synapse respond more strongly. It is a leading cellular model of learning."],["Types of memory","Working memory holds a few items for seconds. Long-term memory splits into facts and events, and skills like riding a bike."],["Spacing effect","Reviewing material over spaced intervals beats cramming, because each recall rebuilds the trace."]],
+apps:"Understanding memory shapes teaching, study methods and the treatment of conditions that affect recall. Spaced-repetition apps put the spacing effect to work.",
+myth:["“Memory is a video recording.” It is reconstructed each time, which is why vivid memories can still be wrong."],
+cur:["Why do we forget most dreams?","Why does a smell bring back a memory so strongly?"],
+quiz:[["Which brain region helps bind events into memories?",["Cerebellum","Hippocampus","Retina"],1,"The hippocampus links elements of an experience together."],["What helps memories stabilise?",["Sleep","Skipping review","Constant multitasking"],0,"Replay during sleep supports consolidation."],["Which study method works best for long-term recall?",["One long cram","Spaced review","Re-reading once"],1,"Spaced review repeatedly rebuilds and strengthens the memory."]],
+rel:["ai","earthquakes"]},
+{id:"ai",cat:"tech",lv:"Intermediate",title:"How artificial intelligence works",kw:"neural network machine learning computer data chatbot",
+q:"Modern AI learns patterns from huge amounts of data instead of following hand-written rules. A neural network adjusts millions of numbers until its predictions become accurate.",
+steps:["Collect many examples, such as text or images.","Feed them through a neural network of simple math units.","Compare the output with the right answer to measure the error.","Nudge every number slightly to reduce that error (gradient descent).","Repeat billions of times, then use the trained model on new inputs."],
+deep:[["Neurons are just math","Each artificial neuron multiplies inputs by weights, adds them up and applies a simple function. Power comes from scale and layering."],["Backpropagation","A method that works out how much each weight contributed to the error, so all weights can be adjusted efficiently."],["Language models","They are trained to predict the next piece of text. Doing that well across huge text collections yields broad language skill."]],
+apps:"AI powers translation, medical image analysis, recommendations and speech recognition. It also raises questions about bias, privacy and jobs.",
+myth:["“AI thinks like a human.” It finds statistical patterns in training data, and it can be confidently wrong."],
+cur:["Why does AI need so much data?","How can we tell when a model is wrong?"],
+quiz:[["How does a neural network learn?",["By adjusting its weights to reduce error","By memorising rules typed by engineers","By copying the internet verbatim"],0,"Training repeatedly nudges weights to shrink the error."],["What is backpropagation used for?",["Storing data","Assigning error to each weight","Drawing images"],1,"It computes how each weight affected the error."],["A language model is mainly trained to…",["Predict the next piece of text","Look up facts in a table","Translate only"],0,"Next-token prediction at scale is the core training goal."]],
+rel:["batteries","refrigerators"]},
+{id:"batteries",cat:"phys",lv:"Beginner",title:"How batteries work",kw:"electricity chemistry electrons lithium phone",
+q:"A battery stores energy in chemicals and releases it as electric current. A chemical reaction pushes electrons through your device, then the ions complete the loop inside the battery.",
+steps:["Two different materials, the anode and cathode, sit in an electrolyte.","The anode tends to release electrons, the cathode to accept them.","Electrons can’t cross the electrolyte, so they travel through your device.","Ions move through the electrolyte to balance the charge.","Charging forces the reaction backward in a rechargeable battery."],
+deep:[["Redox reactions","Oxidation loses electrons and reduction gains them. A battery separates the two so the electrons do useful work."],["Lithium-ion","Lithium ions shuttle between graphite and a metal oxide. Its high energy density suits phones and electric cars."],["Voltage and capacity","Voltage depends on the materials. Capacity, in amp-hours, depends on how much material there is."]],
+apps:"Batteries power phones, laptops, medical devices and electric vehicles, and store solar and wind energy for when it is needed.",
+myth:["“Batteries store electricity.” They store chemical energy, and the reaction produces the electricity."],
+cur:["Why do batteries lose capacity over time?","Why does cold weather weaken them?"],
+quiz:[["What moves through your device?",["Ions","Electrons","Electrolyte"],1,"Electrons take the external circuit; ions move inside the battery."],["What does charging do?",["Reverses the reaction","Adds new metal","Removes the electrolyte"],0,"Applied energy drives the chemistry backward."],["Capacity mainly depends on…",["Amount of active material","Battery colour","Device brand"],0,"More active material means more charge can be delivered."]],
+rel:["refrigerators","ai"]},
+{id:"earthquakes",cat:"earth",lv:"Beginner",title:"How earthquakes happen",kw:"plate tectonics fault seismic waves ground",
+q:"Earthquakes happen when stress builds along cracks in Earth’s crust, called faults, and is suddenly released. The slip sends seismic waves through the ground.",
+steps:["Tectonic plates slowly move against each other.","Friction locks a fault, so stress builds up.","Rock finally slips and releases stored energy.","Seismic waves travel outward from the focus.","Instruments record the waves, and scientists locate the quake."],
+deep:[["Seismic waves","P waves compress rock and arrive first. Slower S waves shake it side to side and often cause more damage."],["Magnitude","The moment magnitude scale is logarithmic. One step up means about 32 times more energy released."],["Why locations matter","Most quakes occur along plate boundaries, such as the Pacific Ring of Fire and the Himalayan collision zone."]],
+apps:"Seismology guides building codes, early-warning systems and hazard maps that save lives, and it lets us study Earth’s interior.",
+myth:["“Earthquakes can be predicted.” Scientists can estimate long-term hazard, but they cannot predict the exact time and place."],
+cur:["Why do some buildings survive strong quakes?","How do we know what Earth’s core is like?"],
+quiz:[["What causes most earthquakes?",["Sudden slip on faults","Strong winds","The Moon"],0,"Built-up stress is released as rock slips."],["Which wave arrives first?",["S wave","P wave","Surface wave"],1,"P waves are the fastest seismic waves."],["A magnitude step up means about…",["2× energy","10× energy","32× energy"],2,"Energy grows by roughly 32 times per magnitude unit."]],
+rel:["black-holes","memory"]},
+{id:"refrigerators",cat:"daily",lv:"Beginner",title:"How refrigerators work",kw:"cooling heat pump kitchen compressor",
+q:"A refrigerator doesn’t make cold. It moves heat from inside the box to the room outside using a fluid that evaporates and condenses in a loop.",
+steps:["A compressor squeezes refrigerant gas, making it hot.","Coils at the back release that heat into the room and the gas condenses.","The liquid passes through a narrow valve and its pressure drops.","It evaporates in the coils inside, absorbing heat from your food.","The warm gas returns to the compressor and the loop repeats."],
+deep:[["Phase change","Evaporating takes in a lot of heat and condensing gives it back. That is how heat is carried efficiently."],["Heat pumps","A refrigerator is a heat pump. Air conditioners work the same way, and some home heaters run it in reverse."],["Second law of thermodynamics","Heat flows from hot to cold by itself, so moving it the other way needs work, supplied by the compressor."]],
+apps:"Refrigeration keeps food and vaccines safe, cuts waste and shaped how cities are fed and how medicine is shipped.",
+myth:["“Leaving the door open cools the room.” The fridge dumps more heat out the back than it removes, so the room warms slightly."],
+cur:["Why is the back of a fridge warm?","How did people keep food cold before electricity?"],
+quiz:[["What does a refrigerator do?",["Creates cold","Moves heat out","Destroys heat"],1,"It pumps heat from inside to the room."],["Which part pressurises the refrigerant?",["Valve","Compressor","Door seal"],1,"The compressor squeezes the gas and heats it."],["Why does evaporation cool the inside?",["It absorbs heat","It adds air","It makes light"],0,"Evaporating liquid takes in heat from its surroundings."]],
+rel:["batteries","ai"]}
+];
+const SEED={c:CATS,t:TOPICS};
+const $=s=>document.querySelector(s),app=$("#app");
+let S={},sf=false,flt="all",qs="";
+try{S=JSON.parse(localStorage.getItem("htw")||"{}")}catch(e){S={}}
+S.p=S.p||{};S.f=S.f||[];
+const sv=()=>{try{localStorage.setItem("htw",JSON.stringify(S))}catch(e){}if(USER)sb.from("user_state").upsert({user_id:USER.id,data:{p:S.p,f:S.f}}).then(()=>{})};
+const byId=id=>TOPICS.find(t=>t.id===id);
+const LV={i:"Interested",l:"Learned",m:"Mastered"};
+function match(t){
+ const w=qs.toLowerCase().split(/\W+/).filter(x=>x&&!["how","does","do","the","work","works","what","is","a","an","are","happen"].includes(x));
+ if(!w.length)return true;
+ const h=(t.title+" "+t.kw+" "+t.q+" "+CATS[t.cat][0]).toLowerCase();
+ return w.some(x=>h.includes(x.length>3?x.replace(/s$/,""):x));
+}
+function card(t){
+ const p=S.p[t.id];
+ return `<a class="card" href="#${t.id}">${img(t.th)}<span class="tag">${CATS[t.cat][1]} ${CATS[t.cat][0]}</span><span class="st">${S.f.includes(t.id)?"★ ":""}${p?LV[p]:""}</span><h3>${t.title}</h3><p>${t.sum||t.q.split(". ")[0].replace(/\.$/,"")+"."}</p><p class="tag" style="margin-top:8px">${t.lv}</p></a>`;
+}
+function list(){
+ if(flt!=="all"&&!CATS[flt])flt="all";const cd=$("#cdesc");if(cd)cd.textContent=flt==="all"?"":(CATS[flt][2]||"");
+ const r=TOPICS.filter(t=>(flt==="all"||t.cat===flt)&&(!sf||S.f.includes(t.id))&&match(t));
+ $("#grid").innerHTML=r.length?r.map(card).join(""):`<p>No topics match yet. Try a simpler word like “heart”, “AI” or “gravity”, or clear the filters.</p>`;
+}
+function daily(){const d=new Date(),n=d.getFullYear()*400+d.getMonth()*31+d.getDate();return TOPICS[n%TOPICS.length]}
+function home(){
+ const d=daily();
+ app.innerHTML=`<section class="hero"><h1>${esc(SET.h)}</h1><p>${esc(SET.s)}</p>
+ <div class="sr"><input id="q" type="search" placeholder="What do you want to understand?" aria-label="Search topics" value="${qs}"><button class="btn" id="rnd">Teach me something</button></div></section>
+ <a class="daily" href="#${d.id}"><span class="tag" style="color:#fff;opacity:.85">Today’s curiosity</span><h3>${d.title}</h3><p>${d.q.split(". ")[0].replace(/\.$/,"")}.</p></a>
+ <div class="chips" role="group" aria-label="Categories"></div><p id="cdesc" class="tag"></p><div class="grid" id="grid"></div>`;
+ const ch=app.querySelector(".chips");
+ ch.innerHTML=[["all","All topics"],...Object.entries(CATS).map(([k,v])=>[k,v[1]+" "+v[0]])].map(([k,l])=>`<button class="chip" data-c="${k}" aria-pressed="${flt===k}">${l}</button>`).join("");
+ ch.onclick=e=>{const c=e.target.closest("[data-c]");if(!c)return;flt=c.dataset.c;ch.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===flt));list()};
+ $("#q").oninput=e=>{qs=e.target.value;list()};
+ $("#rnd").onclick=()=>{location.hash=TOPICS[Math.floor(Math.random()*TOPICS.length)].id};
+ list();
+}
+function page(t){
+ const p=S.p[t.id],fv=S.f.includes(t.id);
+ document.title=t.title+" | How Things Work";
+ app.innerHTML=`<a class="back" href="#">‹ All topics</a><span class="tag">${CATS[t.cat][1]} ${CATS[t.cat][0]} · ${t.lv}</span><h1 style="font-size:clamp(2rem,6vw,3rem)">${t.title}</h1>
+ <div class="bar" role="group" aria-label="Your progress">${Object.entries(LV).map(([k,v])=>`<button class="ib" data-p="${k}" aria-pressed="${p===k}">${v}</button>`).join("")}<button class="ib" id="bm" aria-pressed="${fv}">${fv?"★ Bookmarked":"☆ Bookmark"}</button></div>
+ ${img(t.th)}<section class="sec"><h2>Quick answer</h2><p class="qa">${t.q}</p></section>${t.body?`<section class="sec bd"><h2>In depth</h2>${t.body}</section>`:""}
+ <section class="sec"><h2>How it works, step by step</h2><div class="flow">${t.steps.map((s,i)=>`<div class="node" style="--i:${i}"><b>${i+1}</b><span>${typeof s==="string"?s:`${s.t?`<strong>${s.t}</strong><br>`:""}${s.x}${img(s.i)}`}</span></div>`).join("")}</div></section>
+ <section class="sec"><h2>The science behind it</h2>${t.deep.map(d=>`<details><summary>Learn more: ${d[0]}</summary><p>${d[1]}</p></details>`).join("")}</section>
+ <section class="sec"><h2>Where it matters</h2><p>${t.apps}</p></section>
+ <section class="sec"><h2>Things people often get wrong</h2>${t.myth.map(m=>`<p>${m}</p>`).join("")}</section>
+ <section class="sec"><h2>Keep wondering</h2><ul class="l">${t.cur.map(c=>`<li>${c}</li>`).join("")}</ul></section>
+ <section class="sec"><h2>Knowledge check</h2><div id="qz"></div></section>
+ <section><h2 style="margin-top:28px">After this, try</h2><div class="grid">${t.rel.map(byId).filter(Boolean).map(card).join("")}</div></section>`;
+ app.querySelector(".bar").onclick=e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.id==="bm"){S.f=fv?S.f.filter(x=>x!==t.id):[...S.f,t.id]}
+  else{S.p[t.id]=S.p[t.id]===b.dataset.p?undefined:b.dataset.p}
+  sv();page(t);
+ };
+ const qz=$("#qz");
+ qz.innerHTML=t.quiz.map((q,i)=>`<div data-i="${i}" style="margin-bottom:18px"><strong>${i+1}. ${q[0]}</strong>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<p class="ex" hidden></p></div>`).join("");
+ qz.onclick=e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const bx=b.parentElement,q=t.quiz[bx.dataset.i];
+  if(bx.dataset.done)return;bx.dataset.done=1;
+  bx.querySelectorAll(".opt").forEach((o,j)=>{if(j===q[2])o.classList.add("ok");else if(o===b)o.classList.add("no")});
+  const x=bx.querySelector(".ex");x.hidden=false;x.textContent=(+b.dataset.j===q[2]?"Correct. ":"Not quite. ")+q[3];
+ };
+ window.scrollTo(0,0);
+}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const img=i=>/^[0-9a-f]{32}$/.test(i||"")?`<img src="${U(i)}" alt="" style="border-radius:14px;margin:8px 0">`:"";
+const OK=new Set("P H2 H3 UL OL LI B STRONG I EM A IMG VIDEO TABLE THEAD TBODY TR TH TD DIV BR CODE SUP SUB".split(" "));
+function clean(h){const d=new DOMParser().parseFromString("<body>"+h,"text/html").body;
+ (function w(n){[...n.childNodes].forEach(c=>{if(c.nodeType!==1){if(c.nodeType!==3)c.remove();return}
+  if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(c.tagName)){c.remove();return}
+  if(!OK.has(c.tagName)){w(c);c.replaceWith(...c.childNodes);return}
+  const t=c.tagName,a={};
+  if(t==="A"){const u=c.getAttribute("href")||"";if(/^https:\/\//.test(u)){a.href=u;a.rel="noopener noreferrer";a.target="_blank"}}
+  if(t==="IMG"||t==="VIDEO"){const s=c.getAttribute("src")||"";if(!SRCOK(s)){c.remove();return}a.src=s;if(t==="VIDEO")a.controls=""}
+  if(t==="DIV"&&c.className==="hl")a.class="hl";
+  [...c.attributes].forEach(x=>c.removeAttribute(x.name));for(const k in a)c.setAttribute(k,a[k]);w(c)})})(d);return d.innerHTML}
+let R={c:[],t:[]},DB=null,AS=null,ADM=false,ML=[],SET={h:"Understand the world, one question at a time.",s:"Explore how the universe, technology, nature, and the human body work."},ad={v:"dash",c:null,t:null};
+const lines=s=>s.split("\n").map(x=>x.trim()).filter(Boolean),slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)||"item",byO=(a,b)=>(a.order||0)-(b.order||0);
+const uniq=(s,L)=>{let id=s,n=2;while(L.some(x=>x.id===id))id=s+"-"+n++;return id};
+const msg=t=>{const e=$("#toast");if(e)e.textContent=t};
+function build(){
+ if(!R.c.length&&!R.t.length)return;
+ CATS={};R.c.slice().sort(byO).forEach(c=>CATS[c.id]=[esc(c.name),esc(c.icon||"📘"),esc(c.desc||"")]);
+ TOPICS=R.t.filter(t=>CATS[t.cat]).map(t=>({id:t.id,cat:t.cat,lv:esc(t.lv||"Beginner"),title:esc(t.title),kw:esc(t.kw||""),q:esc(t.q||t.sum||""),sum:esc(t.sum||""),body:clean(t.body||""),th:t.th||"",
+  steps:(t.steps||[]).map(s=>({t:esc(s.t),x:esc(s.x),i:s.i||""})),deep:(t.deep||[]).map(d=>[esc(d.t),esc(d.x)]),apps:esc(t.apps||""),myth:(t.myth||[]).map(esc),cur:(t.cur||[]).map(esc),
+  quiz:(t.quiz||[]).map(q=>[esc(q.q),(q.o||[]).map(esc),+q.a||0,esc(q.e)]),
+  rel:(t.rel&&t.rel.length?t.rel:R.t.filter(o=>o.cat===t.cat&&o.id!==t.id).slice(0,2).map(o=>o.id))}));
+}
+function refresh(){if(location.hash==="#admin"){if(ad.v!=="edit")adm()}else route()}
+const fail=()=>msg("Couldn\u2019t save. Your account needs administrator access, or your session has expired.");
+async function who(){
+ const{data:{session}}=await sb.auth.getSession();USER=session?session.user:null;ROLE=null;ADM=false;AS=false;
+ if(USER){
+  const r=await sb.from("admin_users").select("role").eq("user_id",USER.id).maybeSingle();
+  if(r.data){ROLE=r.data.role;ADM=true;AS=true;await loadML()}
+  const us=await sb.from("user_state").select("data").eq("user_id",USER.id).maybeSingle();
+  if(us.data&&us.data.data){S.p=us.data.data.p||{};S.f=us.data.data.f||[]}
+ }
+ $("#lg").textContent=USER?"Log out":"Log in";$("#da").hidden=!ADM;
+}
+async function loadAll(){
+ const[c,t,s2]=await Promise.all([sb.from("categories").select("*"),sb.from("topics").select("*"),sb.from("site_settings").select("value").eq("key","site").maybeSingle()]);
+ if(!c.error&&c.data)R.c=c.data.map(x=>({id:x.id,name:x.name,icon:x.icon,desc:x.description,order:x.sort_order}));
+ if(!t.error&&t.data)R.t=t.data.map(x=>({...x.data,id:x.id,cat:x.category_id,at:Date.parse(x.created_at)}));
+ if(s2.data&&s2.data.value)SET={h:s2.data.value.h,s:s2.data.value.s};
+ build();refresh();
+}
+async function loadML(){const r=await sb.from("media").select("*").order("created_at",{ascending:false});ML=(r.data||[]).map(m=>({id:m.id,contentType:m.content_type}))}
+async function put(k,id,o){
+ const{id:_,...r}=o;
+ const row=k==="categories"?{id,name:r.name,icon:r.icon,description:r.desc,sort_order:r.order}:{id,category_id:r.cat,data:r};
+ const e=(await sb.from(k).upsert(row)).error;if(e){fail();return false}
+ if(!QUIET)await loadAll();return true}
+async function del(k,id){const e=(await sb.from(k).delete().eq("id",id)).error;if(e){fail();return false}await loadAll();return true}
+async function upl(f){const id=crypto.randomUUID().replace(/-/g,"");
+ const a=await sb.storage.from("media").upload(id,f,{contentType:f.type});if(a.error)throw a.error;
+ const b=await sb.from("media").insert({id,name:f.name,content_type:f.type});if(b.error)throw b.error}
+async function delMedia(id){await sb.storage.from("media").remove([id]);await sb.from("media").delete().eq("id",id)}
+async function imp(){
+ QUIET=true;const now=Date.now();let n=0;
+ for(const[k,v]of Object.entries(SEED.c))await put("categories",k,{name:v[0],icon:v[1],desc:"",order:n++});
+ for(const t of SEED.t)await put("topics",t.id,{title:t.title,cat:t.cat,lv:t.lv,kw:t.kw,sum:t.q.split(". ")[0].replace(/\.$/,"")+".",q:t.q,steps:t.steps.map(x=>({t:"",x,i:""})),deep:t.deep.map(d=>({t:d[0],x:d[1]})),apps:t.apps,myth:t.myth,cur:t.cur,quiz:t.quiz.map(q=>({q:q[0],o:q[1],a:q[2],e:q[3]})),rel:t.rel,at:now});
+ QUIET=false;await loadAll();msg("Starter content imported.");
+}
+const inp=(c,p,v="")=>`<input class="${c}" placeholder="${p}" value="${esc(v)}">`,ta=(c,p,v="")=>`<textarea class="${c}" placeholder="${p}">${esc(v)}</textarea>`;
+const mopt=(c,vid)=>`<select class="${c}"><option value="">No media</option>${ML.map(m=>`<option value="${m.id}"${m.id===vid?" selected":""}>${esc(m.contentType)} …${m.id.slice(-6)}</option>`).join("")}</select>`;
+const stepR=s=>`<div class="rw sr1">${inp("a","Step title",s.t)}${ta("b","Explanation",s.x)}${mopt("c",s.i)}<button type="button" data-a="x">Remove step</button></div>`;
+const sciR=d=>`<div class="rw sc1">${inp("a","Concept, equation or diagram title",d.t)}${ta("b","Explanation (equations can be written as text)",d.x)}<button type="button" data-a="x">Remove</button></div>`;
+const quR=q=>`<div class="rw qz1">${ta("a","Question",q.q)}${[0,1,2,3].map(i=>inp("o","Option "+"ABCD"[i],(q.o||[])[i])).join("")}<select class="k">${[0,1,2,3].map(i=>`<option value="${i}"${i===+q.a?" selected":""}>Correct answer: ${"ABCD"[i]}</option>`).join("")}</select>${ta("e","Explanation shown after answering",q.e)}<button type="button" data-a="x">Remove question</button></div>`;
+const V={
+ dash(){const r=R.t.slice().sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5);
+  $("#av").innerHTML=`<h2>Dashboard</h2><div class="grid"><div class="card"><h3>${R.t.length}</h3><p>Topics</p></div><div class="card"><h3>${R.c.length}</h3><p>Categories</p></div><div class="card"><h3>${ML.length}</h3><p>Media files</p></div></div><h3>Recently added</h3>${r.map(t=>`<div class="row"><span>${esc(t.title)}</span><small>${new Date(t.at||0).toLocaleDateString()}</small></div>`).join("")||"<p>Nothing yet.</p>"}${R.t.length||R.c.length?"":`<div class="sec"><p>The database is empty, so visitors currently see the built-in starter topics. Import them to edit them here.</p><button class="btn" data-a="imp">Import starter content</button></div>`}`},
+ cats(){const L=R.c.slice().sort(byO),c=ad.c||{};
+  $("#av").innerHTML=`<h2>Manage categories</h2><div class="fm">${inp("\" id=\"cn","Category name",c.name)}${inp("\" id=\"ci","Icon (one emoji)",c.icon)}<textarea id="cd" placeholder="Description">${esc(c.desc)}</textarea><button class="btn" data-a="cs">${ad.c?"Save category":"Create category"}</button></div>${L.map((x,i)=>`<div class="row"><span>${esc(x.icon)} <b>${esc(x.name)}</b><br><small>${esc(x.desc)}</small></span><span><button data-a="up" data-i="${i}" aria-label="Move up">↑</button> <button data-a="dn" data-i="${i}" aria-label="Move down">↓</button> <button data-a="ec" data-i="${i}">Edit</button> <button data-a="rc" data-i="${i}">Delete</button></span></div>`).join("")}`},
+ tops(){
+  $("#av").innerHTML=`<h2>Topics, articles and quizzes</h2><button class="btn" data-a="nt">New topic</button>${R.t.map((t,i)=>`<div class="row"><span><b>${esc(t.title)}</b><br><small>${esc((R.c.find(c=>c.id===t.cat)||{}).name||"No category")} · ${esc(t.lv)}</small></span><span><button data-a="et" data-i="${i}">Edit</button> <button data-a="rt" data-i="${i}">Delete</button></span></div>`).join("")||"<p>No topics in the database yet.</p>"}`},
+ edit(){const t=ad.t||{};
+  $("#av").innerHTML=`<h2>${ad.t?"Edit topic":"New topic"}</h2><div class="fm"><label>Basics</label><input id="tt" placeholder="Topic title, e.g. How do black holes work?" value="${esc(t.title)}"><select id="tc"><option value="">Choose a category</option>${R.c.slice().sort(byO).map(c=>`<option value="${c.id}"${c.id===t.cat?" selected":""}>${esc(c.name)}</option>`).join("")}</select><textarea id="ts" placeholder="Short description">${esc(t.sum)}</textarea><select id="tl">${["Beginner","Intermediate","Advanced"].map(l=>`<option${l===t.lv?" selected":""}>${l}</option>`).join("")}</select><label>Thumbnail</label>${mopt("\" id=\"tm",t.th)}<input id="tk" placeholder="Search keywords" value="${esc(t.kw)}"><label>Quick answer</label><textarea id="tq">${esc(t.q)}</textarea><label>Detailed explanation</label><div class="tb" id="tb">${[["b","Bold"],["h2","Heading"],["h3","Subheading"],["ul","Bullets"],["tbl","Table"],["hl","Highlight box"],["lk","Link"],["md","Insert media"]].map(([k,l])=>`<button type="button" data-f="${k}">${l}</button>`).join("")}<input id="lu" placeholder="https:// link for selected text" style="max-width:220px">${mopt("\" id=\"me","")}</div><div class="ed" id="ed" contenteditable="true">${clean(t.body||"")}</div><label>Step-by-step process</label><div id="sl">${(t.steps||[{}]).map(stepR).join("")}</div><button type="button" class="sm" data-a="as">Add step</button><label>Science behind it</label><div id="cl">${(t.deep||[]).map(sciR).join("")}</div><button type="button" class="sm" data-a="ac">Add concept</button><label>Real-world applications</label><textarea id="ta">${esc(t.apps)}</textarea><label>Common misconceptions (one per line)</label><textarea id="tmy">${esc((t.myth||[]).join("\n"))}</textarea><label>Curiosity: fun facts and questions (one per line)</label><textarea id="tcu">${esc((t.cur||[]).join("\n"))}</textarea><label>Quiz questions</label><div id="ql">${(t.quiz||[]).map(quR).join("")}</div><button type="button" class="sm" data-a="aq">Add question</button><button class="btn" data-a="st">${ad.t?"Save changes":"Publish topic"}</button> <button class="sm" data-a="tops">Cancel</button></div>`},
+ async media(){await loadML();
+  $("#av").innerHTML=`<h2>Media library</h2><p>Upload images, diagrams, animations (GIF or SVG) and videos. Uploaded files then appear in the pickers on the topic editor.</p>${AS?`<input type="file" id="mf" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm">`:"<p>Uploads need Editor access.</p>"}<div class="mg">${ML.map(m=>`<div>${/^video/.test(m.contentType)?`<video src="${U(m.id)}" muted></video>`:`<img src="${U(m.id)}" alt="">`}<button class="sm" data-a="rm" data-id="${m.id}">Delete</button></div>`).join("")}</div>`;
+  const f=$("#mf");if(f)f.onchange=async()=>{try{await upl(f.files[0]);msg("Uploaded.");V.media()}catch(e){msg("Upload failed. Check the file type and size (20 MB max).")}}},
+ async users(){const el=$("#av");
+  if(ROLE!=="super_admin"){el.innerHTML=`<h2>Administrators</h2><p>Only a super admin can manage administrators. Your role: ${esc(ROLE)}.</p>`;return}
+  const r=await sb.from("admin_users").select("*").order("created_at"),L=r.data||[];
+  el.innerHTML=`<h2>Administrators</h2><p>Add someone who already has an account. Roles: editors manage content, super admins also manage administrators.</p><div class="fm"><input id="ue" type="email" placeholder="Email of an existing account"><select id="ur"><option value="editor">Editor</option><option value="super_admin">Super admin</option></select><button class="btn" data-a="au">Add administrator</button></div>${L.map(u=>`<div class="row"><span>${esc(u.email)} <small>${esc(u.role)}</small></span>${u.user_id===USER.id?"":`<button data-a="ru" data-id="${u.user_id}">Remove</button>`}</div>`).join("")}`},
+ set(){$("#av").innerHTML=`<h2>Website settings</h2><div class="fm"><input id="sh" value="${esc(SET.h)}" aria-label="Homepage title"><textarea id="ss" aria-label="Homepage subtitle">${esc(SET.s)}</textarea><button class="btn" data-a="ss">Save settings</button></div>`}
+};
+function adm(){
+ document.title="Admin | How Things Work";
+ if(!ADM){app.innerHTML=`<section class="sec"><h2>Administrator sign-in</h2><p>This area is for administrators. <a href="#login">Log in</a> with an administrator account. The database rejects content changes from everyone else.</p></section>`;return}
+ const nav=[["dash","Dashboard"],["cats","Categories"],["tops","Topics"],["media","Media"],["users","Users"],["set","Settings"]];
+ app.innerHTML=`<div class="ad"><aside>${nav.map(([k,l])=>`<button class="ib" data-v="${k}" aria-pressed="${ad.v===k||(k==="tops"&&ad.v==="edit")}">${l}</button>`).join("")}</aside><section><p id="toast" role="status" class="tag"></p><div id="av"></div></section></div>`;
+ $(".ad aside").onclick=e=>{const b=e.target.closest("[data-v]");if(b){ad.v=b.dataset.v;ad.c=null;ad.t=null;adm()}};
+ $("#av").onclick=act;$("#av").onmousedown=e=>{if(e.target.closest("#tb button"))e.preventDefault()};
+ (async()=>{if(ad.v==="edit"||ad.v==="tops")await loadML();V[ad.v]()})();
+}
+async function act(e){
+ const fb=e.target.closest("[data-f]");
+ if(fb){const k=fb.dataset.f,ex=(c,v)=>document.execCommand(c,false,v),h=x=>ex("insertHTML",x);
+  if(k==="b")ex("bold");if(k==="h2"||k==="h3")ex("formatBlock",k);if(k==="ul")ex("insertUnorderedList");
+  if(k==="tbl")h("<table><tr><th>Heading</th><th>Heading</th></tr><tr><td>Cell</td><td>Cell</td></tr></table><p></p>");
+  if(k==="hl")h('<div class="hl">Key idea</div><p></p>');
+  if(k==="lk"){const u=$("#lu").value;if(/^https:\/\//.test(u))ex("createLink",u);else msg("Links must start with https://")}
+  if(k==="md"){const id=$("#me").value,m=ML.find(x=>x.id===id);if(m)h(/^video/.test(m.contentType)?`<video src="${U(id)}" controls></video><p></p>`:`<img src="${U(id)}"><p></p>`);else msg("Choose a file from the media list first.")}
+  return}
+ const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,arm=()=>{if(b.dataset.arm)return true;b.dataset.arm=1;b.textContent="Confirm?";return false},i=+b.dataset.i;
+ if(a==="imp")await imp();
+ else if(a==="x")b.parentElement.remove();
+ else if(a==="as")$("#sl").insertAdjacentHTML("beforeend",stepR({}));
+ else if(a==="ac")$("#cl").insertAdjacentHTML("beforeend",sciR({}));
+ else if(a==="aq")$("#ql").insertAdjacentHTML("beforeend",quR({}));
+ else if(a==="tops"){ad.v="tops";adm()}
+ else if(a==="cs"){const n=$("#cn").value.trim();if(!n)return msg("Enter a category name.");const c=ad.c;
+  if(await put("categories",c?c.id:uniq(slug(n),R.c),{name:n,icon:$("#ci").value||"📘",desc:$("#cd").value,order:c?c.order:R.c.length})){ad.c=null;msg("Category saved. It is live on the site.")}}
+ else if(a==="ec"){ad.c=R.c.slice().sort(byO)[i];V.cats()}
+ else if(a==="up"||a==="dn"){const L=R.c.slice().sort(byO),j=i+(a==="up"?-1:1);if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];await Promise.all(L.map((c,k)=>put("categories",c.id,{...c,order:k})))}
+ else if(a==="rc"){const c=R.c.slice().sort(byO)[i];if(R.t.some(t=>t.cat===c.id))return msg("Move or delete this category’s topics first.");if(arm()&&await del("categories",c.id))msg("Category deleted.")}
+ else if(a==="nt"){if(!R.c.length)return msg("Create a category first.");ad.t=null;ad.v="edit";adm()}
+ else if(a==="et"){ad.t=R.t[i];ad.v="edit";adm()}
+ else if(a==="rt"){if(arm()&&await del("topics",R.t[i].id))msg("Topic deleted.")}
+ else if(a==="rm"){if(arm())try{await delMedia(b.dataset.id);msg("Deleted.");V.media()}catch(x){msg("Couldn’t delete that file.")}}
+ else if(a==="au"){const r=await sb.rpc("add_admin",{p_email:$("#ue").value.trim(),p_role:$("#ur").value});msg(r.error?"Couldn\u2019t add. The person must create an account first.":"Administrator added.");V.users()}
+ else if(a==="ru"){if(arm()){const r=await sb.from("admin_users").delete().eq("user_id",b.dataset.id);msg(r.error?"Couldn\u2019t remove.":"Administrator removed.");V.users()}}
+ else if(a==="ss"){const r=await sb.from("site_settings").upsert({key:"site",value:{h:$("#sh").value,s:$("#ss").value}});msg(r.error?"Couldn\u2019t save settings.":"Settings saved.")}
+ else if(a==="st"){
+  const g=s=>[...app.querySelectorAll(s)],r=(row,s)=>row.querySelector(s).value,v=s=>$("#"+s).value,o=ad.t;
+  const t={title:v("tt").trim(),cat:v("tc"),sum:v("ts"),lv:v("tl"),th:v("tm"),kw:v("tk"),q:v("tq"),body:clean($("#ed").innerHTML),
+   steps:g(".sr1").map(w=>({t:r(w,".a"),x:r(w,".b"),i:r(w,".c")})).filter(s=>s.t||s.x),
+   deep:g(".sc1").map(w=>({t:r(w,".a"),x:r(w,".b")})).filter(s=>s.t||s.x),apps:v("ta"),myth:lines(v("tmy")),cur:lines(v("tcu")),
+   quiz:g(".qz1").map(w=>({q:r(w,".a"),o:[...w.querySelectorAll(".o")].map(x=>x.value),a:+r(w,".k"),e:r(w,".e")})).filter(q=>q.q),
+   rel:(o&&o.rel)||[],at:o?o.at:Date.now()};
+  if(!t.title||!t.cat)return msg("Add a title and choose a category.");
+  if(await put("topics",o?o.id:uniq(slug(t.title),R.t),t)){ad.v="tops";ad.t=null;adm();msg("Topic saved. It is live on the site.")}
+ }
+}
+const LG={
+ terms:["Terms and Conditions",["By using How Things Work you agree to these terms. The site offers general educational explanations. It is not professional medical, legal or safety advice, and you should check important facts with qualified sources.","We work to keep content accurate, but it is provided as is, without warranties, and Curious Minds Studios is not liable for losses from relying on it.","Do not misuse the site, attempt to gain unauthorized access, or interfere with its operation. Administrator access is limited to authorized people, and we may suspend access that is abused.","Bookmarks and learning progress are stored for your own use. We may update these terms, and continued use means you accept the updated version."]],
+ license:["License and Copyright",["© 2026 Curious Minds Studios. All rights reserved.","You may read and share links to this site and use its explanations for personal, non-commercial learning. Copying, republishing or selling the content, diagrams or design needs written permission from Curious Minds Studios.","Names, images and quotations from third parties stay the property of their owners. Contributors confirm they have the right to upload any media they add to the library."]]
+};
+function legal(k){document.title=LG[k][0]+" | How Things Work";app.innerHTML=`<a class="back" href="#">‹ Back to the site</a><section class="sec"><h1>${LG[k][0]}</h1>${LG[k][1].map(p=>`<p>${p}</p>`).join("")}</section>`;window.scrollTo(0,0)}
+function route(){
+ const h=location.hash.slice(1),t=byId(h);
+ document.title="How Things Work: understand the world, one question at a time";
+ if(h==="login")loginPage();else if(h==="admin")adm();else if(LG[h])legal(h);else t?page(t):home();
+}
+function loginPage(){
+ document.title="Log in | How Things Work";
+ app.innerHTML=`<section class="sec lf" style="max-width:420px;margin:30px auto"><h1>Log in</h1><p class="tag">Learners and administrators use the same login. Administrators see a Dashboard link in the header.</p><div class="fm"><input id="le" type="email" placeholder="Email" autocomplete="email"><input id="lp" type="password" placeholder="Password (8+ characters)" autocomplete="current-password"><button class="btn" id="li">Log in</button><button class="b2" id="ls">Create learner account</button><p id="lm" role="alert"></p></div></section>`;
+ const m=t=>$("#lm").textContent=t,c=()=>[$("#le").value.trim(),$("#lp").value];
+ const go=async(b,txt,fn)=>{b.disabled=true;const o=b.textContent;b.textContent=txt;try{await fn()}catch(x){m("Something went wrong. Check your connection and try again.")}b.disabled=false;b.textContent=o};
+ $("#li").onclick=()=>go($("#li"),"Logging in\u2026",async()=>{const[e,p]=c();if(!e||!p)return m("Enter your email and password.");const r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error)m(r.error.message==="Email not confirmed"?"Confirm your email first, using the link we sent you.":"Email or password is incorrect.");else location.hash=""});
+ $("#ls").onclick=()=>go($("#ls"),"Creating account\u2026",async()=>{const[e,p]=c();if(!/^\S+@\S+\.\S+$/.test(e))return m("Enter a valid email address.");if(p.length<8)return m("Use a password with at least 8 characters.");const r=await sb.auth.signUp({email:e,password:p});if(r.error)return m(r.error.message);if(r.data.session){location.hash="";return}if(r.data.user&&r.data.user.identities&&!r.data.user.identities.length)return m("That email already has an account. Log in instead.");m("Account created. Check your email for a confirmation link, then log in.")});
+ $("#lp").onkeydown=ev=>{if(ev.key==="Enter")$("#li").click()};
+}
+$("#lg").onclick=async()=>{if(USER){await sb.auth.signOut();location.hash=""}else location.hash="login"};
+sb.auth.onAuthStateChange(()=>{setTimeout(async()=>{await who();if(location.hash==="#login"||location.hash==="#admin")route()},0)});
+loadAll();
+$("#fv").onclick=()=>{sf=!sf;$("#fv").setAttribute("aria-pressed",sf);if(location.hash.slice(1)){location.hash=""}else list()};
+$("#th").onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark"};
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
